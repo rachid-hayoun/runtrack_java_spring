@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>El formulatos</title>
+</head>
+<body>
+    <h1>REMPLIS !</h1>
+    <ul>
+        <li th:each="person : ${people}">
+            <strong th:text="${person['name']}">Nom</strong> -
+            <span th:text="${person['age']}">Âge</span> ans
+        </li>
+    </ul>
+
+    <div th:if="${error}" style="color: red;">
+        <p th:text="${error}">Message d'erreur</p>
+    </div>
+
+    <form action="#" th:action="@{/addPerson}" method="post">
+        <label>Nom: <input type="text" name="name" required /></label><br/>
+        <label>Âge: <input type="number" name="age" required /></label><br/>
+        <button type="submit">Ajouter</button>
+    </form>
+</body>
+</html>

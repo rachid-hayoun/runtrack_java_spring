@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: controller
+  devtools:
+    restart:
+      enabled: true
+    livereload:
+      enabled: true
+
+  server:
+    port: 5017
+
+  greeting:
+    messageprod: "Je suis prod"
+    messagedev: "Je suis dev"
+
+  datasource:
+      username: sa
+      url: jdbc:h2:mem:demo
+      driverClassName: org.h2.Driver
+      password: password
+  jpa:
+      database-platform: org.hibernate.dialect.H2Dialect
+  h2:
+      console:
+        enabled: 'true'
+        path: /h2
